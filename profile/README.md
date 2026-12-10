@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/CHIPPOREPPO/.github/main/profile/chippo-logo-140x140.png" alt="CHIPPO 로고" width="140" />
+<img src="images/chippo-logo-140x140.png" alt="CHIPPO 로고" width="140" />
 
 # 취뽀기원단 학습 로드맵 (CHIPPO)
 
@@ -8,6 +8,8 @@
 
 🔗 [chippo.cloud](https://chippo.cloud)
 
+[![Backend CI](https://github.com/CHIPPOREPPO/app/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/CHIPPOREPPO/app/actions/workflows/backend-ci.yml)
+[![Frontend CI](https://github.com/CHIPPOREPPO/app/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/CHIPPOREPPO/app/actions/workflows/frontend-ci.yml)
 
 </div>
 
@@ -58,15 +60,15 @@ CHIPPO는 **진단 → 비교 → 계획**을 한 흐름으로 묶어 이 문제
 
 | 기능 | 설명 |
 | --- | --- |
-| 🔐 **SSO 로그인** | 네이버 로그인으로 간편하게 시작 |
-| 🎯 **목표 설정** | 직무, 목표 회사(선택), 목표일, 하루 공부 시간 입력 |
-| 📝 **주관식 역량 진단** | 직무별 자격증형 문항 세트, 문항마다 여러 NCS 능력단위를 동시에 평가 |
-| 🤖 **2단계 AI 채점** | 1차 AI 채점 + 2차 AI 재검토, **둘 다 통과해야 통과**(보수적 판정) |
-| 🛡️ **프롬프트 인젝션 방어** | 답안 제출 시 인젝션 여부를 먼저 검사하고, 검사 장애 시 안전하게 차단(fail-closed) |
-| 📊 **숙련도 산정** | 난이도 가중 평균으로 역량별 숙련도 0~3단계 산출 |
-| 🏢 **공고 매칭** | 팀이 검수한 공식 채용 공고와 역량 키워드 사전(동의어 포함)으로 요구 역량 비교 |
-| 🗓️ **날짜별 학습 로드맵** | 숙련도가 낮은 역량부터, 검수된 강의 길이를 기준으로 실제 일정 배정 |
-| 💬 **채점 문의** | 진단 결과는 "참고용"으로 표시하고, 결과 화면에서 채점 문의 접수 가능 |
+| **SSO 로그인** | 네이버 로그인으로 간편하게 시작 |
+| **목표 설정** | 직무, 목표 회사(선택), 목표일, 하루 공부 시간 입력 |
+| **주관식 역량 진단** | 직무별 자격증형 문항 세트, 문항마다 여러 NCS 능력단위를 동시에 평가 |
+| **2단계 AI 채점** | 1차 AI 채점 + 2차 AI 재검토, **둘 다 통과해야 통과**(보수적 판정) |
+| **프롬프트 인젝션 방어** | 답안 제출 시 인젝션 여부를 먼저 검사하고, 검사 장애 시 안전하게 차단(fail-closed) |
+| **숙련도 산정** | 난이도 가중 평균으로 역량별 숙련도 0~3단계 산출 |
+| **공고 매칭** | 팀이 검수한 공식 채용 공고와 역량 키워드 사전(동의어 포함)으로 요구 역량 비교 |
+| **날짜별 학습 로드맵** | 숙련도가 낮은 역량부터, 검수된 강의 길이를 기준으로 실제 일정 배정 |
+| **채점 문의** | 진단 결과는 "참고용"으로 표시하고, 결과 화면에서 채점 문의 접수 가능 |
 
 ### MVP 지원 직무
 
@@ -172,7 +174,53 @@ app/
 
 ## 5. 설치 및 실행 방법
 
-> 소스 코드 저장소는 현재 비공개(Private)입니다. 설치·실행 방법은 팀 저장소의 README를 참고해 주세요.
+### 사전 준비
+
+- Docker, Docker Compose
+- Node.js 22
+- JDK 25
+
+### 1) 저장소 받기
+
+```bash
+git clone https://github.com/CHIPPOREPPO/app.git
+cd app
+```
+
+### 2) 데이터베이스 실행
+
+```bash
+cp infra/docker/.env.example infra/docker/.env   # 값 수정 (커밋 금지)
+docker compose -f infra/docker/compose.yml --env-file infra/docker/.env up -d postgres
+```
+
+### 3) 백엔드 실행
+
+```bash
+cd backend
+./gradlew test build
+CHIPPO_DB_PORT=15432 CHIPPO_DB_PASSWORD=<.env 값> CHIPPO_SERVER_PORT=18080 ./gradlew bootRun
+```
+
+- 헬스 체크: `GET /api/health`
+- API 문서: `/api/swagger-ui.html` (local/staging 전용)
+
+### 4) 프론트엔드 실행
+
+```bash
+cd frontend
+npm install
+cp .env.example .env.local   # VITE_NAVER_CLIENT_ID 등 수정 (커밋 금지)
+npm run dev                  # http://127.0.0.1:3443
+```
+
+### 한 번에 실행 (Docker Compose)
+
+```bash
+docker compose -f infra/docker/compose.yml --env-file infra/docker/.env --profile app up -d --build
+```
+
+> 프로덕션 배포(GKE · ArgoCD)는 [`infra/k8s/README.md`](infra/k8s/README.md)를 참고하세요.
 
 ---
 
@@ -189,6 +237,15 @@ app/
 | :---: | :---: | :---: | :---: |
 | (스크린샷) | (스크린샷) | (스크린샷) | (스크린샷) |
 
+### 로그인 없이 화면만 확인하기 (시연 모드)
+
+```bash
+cd frontend
+npm run dev:demo
+```
+
+진단·채점·결과를 브라우저 샘플 데이터로 대신해 화면 전환을 확인할 수 있습니다. (개발 서버 전용)
+
 ---
 
 ## 7. 트러블슈팅과 앞으로의 계획
@@ -200,7 +257,7 @@ app/
 | Cloudflare 무료 플랜의 약 100초 요청 제한으로 AI 채점이 끊김 | 채점을 비동기 작업으로 분리하고 상태를 DB에 저장, 프론트엔드는 폴링 |
 | AI 채점 결과를 그대로 믿기 어려움 | 1차 채점 + 2차 재검토, 두 결과가 모두 통과일 때만 통과로 판정 |
 | 답안에 AI를 조작하려는 문장이 들어올 수 있음 | 제출 시 프롬프트 인젝션 검사, 검사 실패 시 저장하지 않고 차단 |
-| AI가 존재하지 않는 강의·공고를 추천할 위험 | 팀이 검수한 기준 데이터만 사용하도록 제한 |
+| AI가 존재하지 않는 강의·공고를 추천할 위험 | 팀이 검수한 `data/`의 데이터만 사용하도록 제한 |
 | 개발 서버(amd64)와 배포 노드(arm64) 아키텍처 차이 | Buildx로 amd64/arm64 멀티 아키텍처 이미지 빌드 |
 
 <!-- TODO: 팀이 실제로 겪은 문제를 더 추가해 주세요. -->
@@ -215,9 +272,9 @@ app/
 ### 이 프로젝트를 통해 배운 점
 
 <!-- TODO: 팀원별로 한두 줄씩 작성해 주세요. 예시:
-- 윤서: ...
-- 재현: ...
-- 예지: ...
+- 최윤서: ...
+- 배재현: ...
+- 김예지: ...
 -->
 
 ---
@@ -226,15 +283,22 @@ app/
 
 | 이름 | 역할 | GitHub |
 | :---: | --- | :---: |
-| 윤서 | 웹 프론트엔드, 디자인 | [@yunseo89](https://github.com/yunseo89) |
+| 최윤서 | 웹 프론트엔드, 디자인 | [@yunseo89](https://github.com/yunseo89) |
 | 배재현 | API·백엔드, DB, 인프라 | [@csnewcs](https://github.com/csnewcs) |
-| 예지 | 사용자 흐름, 프롬프트 설계, AI 데이터 수집 | [@tamina1221](https://github.com/tamina1221) |
+| 김예지 | 프롬프트 설계, AI 데이터 수집 | [@tamina1221](https://github.com/tamina1221) |
 
 ---
 
 ## 9. 참고 자료
 
 - [NCS 국가직무능력표준](https://www.ncs.go.kr) — 직무 분류 코드 및 능력단위
+- 프로젝트 문서
+  - [`docs/openapi.yaml`](docs/openapi.yaml) — REST API 명세
+  - [`docs/api-guide.md`](docs/api-guide.md) — 프론트엔드 연동 가이드
+  - [`data/questions/README.md`](data/questions/README.md) — 문항 작성 가이드
+  - [`infra/k8s/README.md`](infra/k8s/README.md) — 배포 가이드
+  - [`AGENTS.md`](AGENTS.md) — 개발 규칙 전체
+
 <!-- TODO: 참고한 튜토리얼이나 블로그 링크 추가 -->
 
 ---
