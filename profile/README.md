@@ -283,7 +283,7 @@ npm run dev:demo
 
 | 이름 | 역할 | GitHub |
 | :---: | --- | :---: |
-| 최윤서 | 웹 프론트엔드, 디자인 | [@yunseo89](https://github.com/yunseo89) |
+| 최윤서 | PM, 웹 프론트엔드, UI 디자인 | [@yunseo89](https://github.com/yunseo89) |
 | 배재현 | API·백엔드, DB, 인프라 | [@csnewcs](https://github.com/csnewcs) |
 | 김예지 | 프롬프트 설계, AI 데이터 수집 | [@tamina1221](https://github.com/tamina1221) |
 
