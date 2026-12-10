@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="images/chippo-logo-140x140.png" alt="CHIPPO 로고" width="140" />
+<img src="https://raw.githubusercontent.com/CHIPPOREPPO/.github/main/profile/chippo-logo-140x140.png" alt="CHIPPO 로고" width="140" />
 
 # 취뽀기원단 학습 로드맵 (CHIPPO)
 
