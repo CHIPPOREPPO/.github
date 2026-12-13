@@ -281,11 +281,25 @@ npm run dev:demo
 
 ## 8. 팀원
 
-| 이름 | 역할 | GitHub |
-| :---: | --- | :---: |
-| 최윤서 | PM, 웹 프론트엔드, UI 디자인 | [@yunseo89](https://github.com/yunseo89) |
-| 배재현 | API·백엔드, DB, 인프라 | [@csnewcs](https://github.com/csnewcs) |
-| 김예지 | 프롬프트 설계, AI 데이터 수집 | [@tamina1221](https://github.com/tamina1221) |
+최윤서 (팀장) @yunseo89
+Frontend & Product
+- 프로젝트 관리(PM)
+- 웹 프론트엔드 개발
+- UI/UX 설계 및 디자인
+- 사용자 인터페이스 구현
+배재현 @csnewcs
+Backend & Infrastructure 
+- 백엔드 및 API 개발
+- 데이터베이스 설계 및 관리
+- 공공데이터 수집·가공 파이프라인 구축
+- 클라우드 인프라 및 DevOps
+김예지 @tamina1221
+AI & Data Engineering
+- AI 서비스 기획 및 요구사항 분석
+- 공공데이터 확보 및 연동 방식 조사·설계 (API, 파일 등)
+- AI 데이터 수집·정제 및 데이터셋 구축
+- 프롬프트 엔지니어링 및 AI 응답 구조 설계
+- AI 결과 검증 및 평가 기준 설계
 
 ---
 
