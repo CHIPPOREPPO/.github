@@ -287,12 +287,14 @@ Frontend & Product
 - 웹 프론트엔드 개발
 - UI/UX 설계 및 디자인
 - 사용자 인터페이스 구현
+
 배재현 @csnewcs
 Backend & Infrastructure 
 - 백엔드 및 API 개발
 - 데이터베이스 설계 및 관리
 - 공공데이터 수집·가공 파이프라인 구축
 - 클라우드 인프라 및 DevOps
+
 김예지 @tamina1221
 AI & Data Engineering
 - AI 서비스 기획 및 요구사항 분석
